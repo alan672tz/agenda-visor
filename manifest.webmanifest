@@ -1,0 +1,18 @@
+{
+ "id": "visor-drscholls",
+ "name": "Visor Dr. Scholl's",
+ "short_name": "Visor",
+ "description": "Consulta de citas y totales de las sucursales PLAYA y CANCÚN",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#243447",
+ "theme_color": "#243447",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
