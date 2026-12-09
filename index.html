@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#243447">
+<title>Visor Dr. Scholl's</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visor Dr. Scholl's"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2430;--mut:#6b7380;--line:#e3e7ee;--bg:#f3f5f8;--hd:#243447;--P:#1f6fb2;--P1:#e6f0fa;--C:#1e8e5a;--C1:#e3f4ea;--A:#5b4fb3;--A1:#eeecfa;--k:var(--A);--k1:var(--A1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,30,50,.12);cursor:pointer}
+button:active{transform:scale(.97)}.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
+.hrow{display:flex;align-items:center;gap:8px}.hrow h1{font-size:17px;margin:0;flex:1;font-weight:800}
+.hrow button{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;padding:7px 10px}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:3px;margin-top:10px}
+.seg button{flex:1;background:transparent;color:#fff;box-shadow:none;font-weight:700;padding:7px 4px}
+.seg button.on{background:#fff;color:var(--hd)}
+.tabs{display:flex;gap:6px;margin-top:8px}.tabs button{flex:1;background:rgba(255,255,255,.08);color:#dfe6ee;box-shadow:none;font-weight:600}
+.tabs button.on{background:var(--k);color:#fff}
+main{padding:12px;max-width:900px;margin:0 auto;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}.nav b{flex:1;text-align:center;font-size:16px}
+.nav button{min-width:44px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(20,30,50,.08);padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.kv:last-child{border-bottom:0}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}.big{font-size:22px;font-weight:800}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.tag{font-size:12px;color:#fff;border-radius:8px;padding:2px 8px;font-weight:700}
+.sub{font-size:12px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.hero div{background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 6px rgba(20,30,50,.08)}.hero small{color:var(--mut);display:block;font-size:12px}.hero b{font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{text-align:center;font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.cal .d{background:#fff;border-radius:10px;min-height:62px;padding:5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(20,30,50,.06);cursor:pointer}
+.cal .d.o{opacity:.35}.cal .d.t .n{color:#c0392b}.cal .d.s{outline:2px solid var(--k)}
+.cal .d.has{background:var(--k1)}.cal .n{font-weight:800;font-size:13px}.cal .m{font-size:11px;font-weight:700;color:var(--k);text-align:right;line-height:1.2}
+.wk .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.wk .row:last-child{border-bottom:0}
+.wk .dn{width:74px;font-weight:700}.wk .dn small{display:block;color:var(--mut);font-weight:400}.wk .bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}.wk .bar i{display:block;height:100%;background:var(--k)}
+.wk .val{text-align:right;min-width:96px}.wk .val b{display:block}
+.pods{margin:4px 0 0 84px;font-size:13px;color:var(--mut)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#243447,#3a5573)}
+.lbox{background:#fff;border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lbox h2{margin:8px 0 2px}.lbox input{width:100%;font:inherit;font-size:20px;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:14px 0 8px;letter-spacing:2px}
+.lbox .ok{width:100%;background:var(--hd);color:#fff;padding:12px;font-weight:700;margin-top:6px}.err{color:#c0392b;font-size:13px;min-height:18px}
+.chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mut)}
+.upd{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 12px}
+.empty{color:var(--mut);text-align:center;padding:18px}
+.cols{display:grid;gap:10px}@media(min-width:720px){.cols.two{grid-template-columns:1fr 1fr}}
+.cl{border-left:5px solid var(--P)}.cl.C{border-left-color:var(--C)}
+</style>
+</head>
+<body>
+<div id="login">
+ <div class="lbox">
+  <img src="icon-192.png" width="72" height="72" alt="" style="border-radius:16px">
+  <h2>Visor Dr. Scholl's</h2><div class="sub">Consulta de citas y totales</div>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña">
+  <label class="chk"><input type="checkbox" id="rem" checked> Recordar en este equipo</label>
+  <div class="err" id="lerr"></div>
+  <button class="ok" id="lok">Entrar</button>
+ </div>
+</div>
+<div id="app" class="hide">
+ <header>
+  <div class="hrow"><h1>Visor Dr. Scholl's</h1><button id="bRef" aria-label="Actualizar">⟳</button><button id="bOut">Salir</button></div>
+  <div class="seg" id="seg"><button data-c="PLAYA">PLAYA</button><button data-c="CANCUN">CANCÚN</button><button data-c="AMBAS">Ambas</button></div>
+  <div class="tabs" id="tabs"><button data-v="dia">Día</button><button data-v="sem">Semana</button><button data-v="mes">Mes</button></div>
+ </header>
+ <main id="main"></main>
+</div>
+<script>
+'use strict';
+const CFG={url:'https://ekhtgxsmjhutqtwdzkyg.supabase.co',key:'sb_publishable_a8NKfhbBoUmMCDYLv4sixw_cct27JSC'};
+const CN={PLAYA:'PLAYA',CANCUN:'CANCÚN'},CC={PLAYA:'P',CANCUN:'C'};
+const DIA=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],DC=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)},hoy=()=>iso(new Date());
+const money=v=>'$'+(Number(v)||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem('visor_'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('visor_'+k,v)}catch(e){}},del:k=>{try{localStorage.removeItem('visor_'+k)}catch(e){}}};
+let PW=LS.get('pw')||'',CL=LS.get('cl')||'AMBAS',VW=LS.get('vw')||'dia',SEL=hoy(),CUR={y:new Date().getFullYear(),m:new Date().getMonth()};
+const DATA={},UPD={};let RANGE=null,_timer=0;
+async function rpc(desde,hasta){const h={'apikey':CFG.key,'Content-Type':'application/json'};if(!CFG.key.startsWith('sb_'))h.Authorization='Bearer '+CFG.key;
+ const r=await fetch(CFG.url+'/rest/v1/rpc/visor_consultar',{method:'POST',headers:h,body:JSON.stringify({p_clave:PW,p_desde:desde,p_hasta:hasta})});const t=await r.text();
+ if(!r.ok){let m='No se pudo consultar';try{m=JSON.parse(t).message||m}catch(e){}const er=new Error(m);er.auth=r.status===401||r.status===403||/contraseña/i.test(m);throw er}return JSON.parse(t||'[]')}
+function rango(){const f=new Date(CUR.y,CUR.m,1),st=new Date(f);st.setDate(1-f.getDay());const a=iso(st),b=add(a,41);const w=weekStart(SEL);return[a<w?a:w,b>add(w,6)?b:add(w,6)]}
+const weekStart=s=>{const d=pd(s);d.setDate(d.getDate()-d.getDay());return iso(d)};
+async function cargar(force){const[a,b]=rango();if(!force&&RANGE&&RANGE[0]<=a&&RANGE[1]>=b)return;const rows=await rpc(a,b);for(const r of rows){DATA[r.clinica+'|'+r.fecha]=r.datos;if(!UPD[r.clinica]||r.actualizado>UPD[r.clinica])UPD[r.clinica]=r.actualizado}RANGE=[a,b]}
+const clinics=()=>CL==='AMBAS'?['PLAYA','CANCUN']:[CL];
+const dat=(c,d)=>DATA[c+'|'+d]||null;
+function sumD(d){let n=0,t=0;for(const c of clinics()){const x=dat(c,d);if(x){n+=x.n;t+=x.t}}return{n,t}}
+function hace(ts){if(!ts)return'sin datos aún';const m=Math.round((Date.now()-new Date(ts))/60000);return m<1?'hace un momento':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:new Date(ts).toLocaleString('es-MX')}
+function updLine(){return `<div class="upd">${clinics().map(c=>`${CN[c]}: actualizado ${hace(UPD[c])}`).join(' · ')}</div>`}
+function themeVars(){const r=document.documentElement.style,k=CL==='PLAYA'?['--P','--P1']:CL==='CANCUN'?['--C','--C1']:['--A','--A1'];r.setProperty('--k',`var(${k[0]})`);r.setProperty('--k1',`var(${k[1]})`)}
+function fechaLarga(s){const d=pd(s);return `${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`}
+/* --- Día: igual que «Citas y totales» --- */
+function bloqueDia(c,d){const x=dat(c,d);const head=`<span class="tag" style="background:var(--${CC[c]})">${CN[c]}</span>`;
+ if(!x||!x.n)return `<div class="card cl ${CC[c]}"><h3>${head}</h3><div class="empty">Sin citas</div></div>`;
+ return `<div class="card cl ${CC[c]}"><h3>${head}<span class="sub">${x.n} cita${x.n==1?'':'s'}</span></h3>
+ <div class="kv"><span><b>Citas por podólogo</b></span><span></span></div>${x.podo.map(p=>`<div class="kv"><span><i class="dot" style="background:${esc(p.c)}"></i> ${esc(p.n)}</span><b>${p.citas} · ${money(p.s+p.p)}</b></div>`).join('')}
+ <div class="kv" style="margin-top:6px"><span><b>Totales del día</b></span><span></span></div><div class="kv"><span>Servicios</span><b>${money(x.s)}</b></div><div class="kv"><span>Productos</span><b>${money(x.p)}</b></div><div class="kv"><span>Servicios + Productos</span><b class="big">${money(x.t)}</b></div>
+ <div class="kv" style="margin-top:6px"><span><b>Forma de pago</b></span><span></span></div><div class="kv"><span>💵 Efectivo</span><b>${money(x.E)}</b></div><div class="kv"><span>💳 Tarjeta</span><b>${money(x.T)}</b></div><div class="kv"><span>📱 Transferencia</span><b>${money(x.TR)}</b></div><div class="kv"><span>👛 Varios (incluido arriba)</span><b>${money(x.V)}</b></div>${x.N?`<div class="kv"><span>Sin forma de pago</span><b>${money(x.N)}</b></div>`:''}</div>`}
+function vDia(){const s=sumD(SEL);return `<div class="nav"><button data-n="-1">‹</button><b>${fechaLarga(SEL)}</b><button data-n="1">›</button></div>
+ ${SEL!==hoy()?'<div style="text-align:center;margin:-4px 0 10px"><button id="bHoy">Ir a hoy</button></div>':''}
+ ${CL==='AMBAS'?`<div class="hero"><div><small>Citas</small><b>${s.n}</b></div><div style="grid-column:span 2"><small>Total de las dos sucursales</small><b>${money(s.t)}</b></div></div>`:''}
+ <div class="cols ${CL==='AMBAS'?'two':''}">${clinics().map(c=>bloqueDia(c,SEL)).join('')}</div>${updLine()}`}
+/* --- Semana --- */
+function vSem(){const w=weekStart(SEL),days=[...Array(7)].map((_,i)=>add(w,i));const tot={n:0,t:0},mx=Math.max(1,...days.map(d=>sumD(d).t));days.forEach(d=>{const s=sumD(d);tot.n+=s.n;tot.t+=s.t});
+ const pc={};for(const c of clinics())for(const d of days){const x=dat(c,d);if(x)for(const p of x.podo){const k=(CL==='AMBAS'?CN[c]+' · ':'')+p.n;const o=pc[k]||(pc[k]={c:p.c,n:0,t:0});o.n+=p.citas;o.t+=p.s+p.p}}
+ return `<div class="nav"><button data-n="-7">‹</button><b>${pd(w).getDate()} ${MES[pd(w).getMonth()].slice(0,3)} – ${pd(add(w,6)).getDate()} ${MES[pd(add(w,6)).getMonth()].slice(0,3)} ${pd(add(w,6)).getFullYear()}</b><button data-n="7">›</button></div>
+ <div class="hero"><div><small>Citas</small><b>${tot.n}</b></div><div style="grid-column:span 2"><small>Total de la semana</small><b>${money(tot.t)}</b></div></div>
+ <div class="card wk">${days.map(d=>{const s=sumD(d),dd=pd(d);return `<div class="row" data-d="${d}"><div class="dn">${DC[dd.getDay()]} ${dd.getDate()}<small>${s.n} cita${s.n==1?'':'s'}</small></div><div class="bar"><i style="width:${s.t/mx*100}%"></i></div><div class="val"><b>${money(s.t)}</b>${CL==='AMBAS'?`<span class="sub">${clinics().map(c=>`${CN[c][0]} ${money(dat(c,d)?.t||0)}`).join(' · ')}</span>`:''}</div></div>`}).join('')}</div>
+ <div class="card"><h3>Por podólogo</h3>${Object.keys(pc).length?Object.entries(pc).sort((a,b)=>b[1].t-a[1].t).map(([k,o])=>`<div class="kv"><span><i class="dot" style="background:${esc(o.c)}"></i> ${esc(k)}</span><b>${o.n} · ${money(o.t)}</b></div>`).join(''):'<div class="empty">Sin citas esta semana</div>'}</div>${updLine()}`}
+/* --- Mes --- */
+function vMes(){const f=new Date(CUR.y,CUR.m,1),st=new Date(f);st.setDate(1-f.getDay());let tn=0,tt=0;let h=DC.map(d=>`<div class="h">${d}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=iso(d),o=d.getMonth()!==CUR.m,s=sumD(k);if(!o){tn+=s.n;tt+=s.t}
+  h+=`<div class="d ${o?'o':''} ${s.n?'has':''} ${k===hoy()?'t':''} ${k===SEL?'s':''}" data-d="${k}"><span class="n">${d.getDate()}</span>${s.n?`<span class="m">${s.n} cita${s.n==1?'':'s'}<br>$${Math.round(s.t).toLocaleString('es-MX')}</span>`:''}</div>`}
+ return `<div class="nav"><button data-m="-1">‹</button><b>${MES[CUR.m][0].toUpperCase()+MES[CUR.m].slice(1)} ${CUR.y}</b><button data-m="1">›</button></div>
+ <div class="hero"><div><small>Citas del mes</small><b>${tn}</b></div><div style="grid-column:span 2"><small>Total del mes</small><b>${money(tt)}</b></div></div><div class="cal">${h}</div>${updLine()}`}
+function pintar(){themeVars();$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.c===CL));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===VW));
+ const m=$('#main');m.innerHTML=VW==='dia'?vDia():VW==='sem'?vSem():vMes();
+ $$('#main [data-n]').forEach(b=>b.onclick=()=>irA(add(SEL,+b.dataset.n)));$$('#main [data-m]').forEach(b=>b.onclick=()=>{CUR.m+=+b.dataset.m;if(CUR.m<0){CUR.m=11;CUR.y--}if(CUR.m>11){CUR.m=0;CUR.y++}refrescar(false)});
+ $$('#main [data-d]').forEach(e=>e.onclick=()=>{VW='dia';LS.set('vw',VW);irA(e.dataset.d)});const bh=$('#bHoy');if(bh)bh.onclick=()=>irA(hoy())}
+function irA(d){SEL=d;const x=pd(d);CUR={y:x.getFullYear(),m:x.getMonth()};refrescar(false)}
+async function refrescar(force){try{await cargar(force);pintar()}catch(e){if(e.auth){salir('La contraseña cambió o no es válida. Escríbela de nuevo.')}else{pintar();const m=$('#main');m.insertAdjacentHTML('afterbegin',`<div class="card" style="background:#fff4e5">⚠️ Sin conexión: se muestran los últimos datos cargados.</div>`)}}}
+async function entrar(){const v=$('#pw').value.trim();if(!v)return;$('#lerr').textContent='Verificando…';PW=v;try{RANGE=null;await cargar(true);if($('#rem').checked)LS.set('pw',PW);else LS.del('pw');$('#lerr').textContent='';$('#login').classList.add('hide');$('#app').classList.remove('hide');pintar();auto()}catch(e){PW='';$('#lerr').textContent=e.auth?'Contraseña incorrecta':'No hay conexión. Intenta de nuevo.'}}
+function salir(msg){PW='';LS.del('pw');clearInterval(_timer);for(const k in DATA)delete DATA[k];RANGE=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#pw').value='';$('#lerr').textContent=msg||''}
+function auto(){clearInterval(_timer);_timer=setInterval(()=>{if(document.visibilityState==='visible')refrescar(true)},60000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PW&&!$('#app').classList.contains('hide'))refrescar(true)});
+$('#lok').onclick=entrar;$('#pw').onkeydown=e=>{if(e.key==='Enter')entrar()};$('#bOut').onclick=()=>salir();$('#bRef').onclick=()=>refrescar(true);
+$$('#seg button').forEach(b=>b.onclick=()=>{CL=b.dataset.c;LS.set('cl',CL);pintar()});$$('#tabs button').forEach(b=>b.onclick=()=>{VW=b.dataset.v;LS.set('vw',VW);pintar()});
+if(PW){$('#pw').value=PW;entrar()}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
