@@ -54,6 +54,10 @@ main{padding:12px;max-width:900px;margin:0 auto;padding-bottom:calc(env(safe-are
 .empty{color:var(--mut);text-align:center;padding:18px}
 .cols{display:grid;gap:10px}@media(min-width:720px){.cols.two{grid-template-columns:1fr 1fr}}
 .cl{border-left:5px solid var(--P)}.cl.C{border-left-color:var(--C)}
+.ag{overflow-x:auto;margin:0 -4px}.ag table{border-collapse:collapse;width:100%;font-size:14px;min-width:320px}
+.ag th{background:#f3f5f8;text-align:left;padding:7px 8px;font-size:13px;white-space:nowrap;position:sticky;top:0}.ag td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top;min-width:110px}
+.ag td.h{font-weight:800;min-width:56px;white-space:nowrap;background:#fff;position:sticky;left:0}.ag tr.hr td{border-top:2px solid #b9c2ce}
+h2.sec{font-size:15px;margin:16px 2px 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -102,17 +106,25 @@ function hace(ts){if(!ts)return'sin datos aún';const m=Math.round((Date.now()-n
 function updLine(){return `<div class="upd">${clinics().map(c=>`${CN[c]}: actualizado ${hace(UPD[c])}`).join(' · ')}</div>`}
 function themeVars(){const r=document.documentElement.style,k=CL==='PLAYA'?['--P','--P1']:CL==='CANCUN'?['--C','--C1']:['--A','--A1'];r.setProperty('--k',`var(${k[0]})`);r.setProperty('--k1',`var(${k[1]})`)}
 function fechaLarga(s){const d=pd(s);return `${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`}
-/* --- Día: igual que «Citas y totales» --- */
-function bloqueDia(c,d){const x=dat(c,d);const head=`<span class="tag" style="background:var(--${CC[c]})">${CN[c]}</span>`;
- if(!x||!x.n)return `<div class="card cl ${CC[c]}"><h3>${head}</h3><div class="empty">Sin citas</div></div>`;
- return `<div class="card cl ${CC[c]}"><h3>${head}<span class="sub">${x.n} cita${x.n==1?'':'s'}</span></h3>
- <div class="kv"><span><b>Citas por podólogo</b></span><span></span></div>${x.podo.map(p=>`<div class="kv"><span><i class="dot" style="background:${esc(p.c)}"></i> ${esc(p.n)}</span><b>${p.citas} · ${money(p.s+p.p)}</b></div>`).join('')}
- <div class="kv" style="margin-top:6px"><span><b>Totales del día</b></span><span></span></div><div class="kv"><span>Servicios</span><b>${money(x.s)}</b></div><div class="kv"><span>Productos</span><b>${money(x.p)}</b></div><div class="kv"><span>Servicios + Productos</span><b class="big">${money(x.t)}</b></div>
- <div class="kv" style="margin-top:6px"><span><b>Forma de pago</b></span><span></span></div><div class="kv"><span>💵 Efectivo</span><b>${money(x.E)}</b></div><div class="kv"><span>💳 Tarjeta</span><b>${money(x.T)}</b></div><div class="kv"><span>📱 Transferencia</span><b>${money(x.TR)}</b></div><div class="kv"><span>👛 Varios (incluido arriba)</span><b>${money(x.V)}</b></div>${x.N?`<div class="kv"><span>Sin forma de pago</span><b>${money(x.N)}</b></div>`:''}</div>`}
+/* --- Día: agenda por hora y podólogo (con cliente) y, aparte, los totales de dinero --- */
+const head=c=>`<span class="tag" style="background:var(--${CC[c]})">${CN[c]}</span>`;
+function agendaDia(c,d){const x=dat(c,d);
+ if(!x||!x.n)return `<div class="card cl ${CC[c]}"><h3>${head(c)}</h3><div class="empty">Sin citas</div></div>`;
+ if(!x.cit)return `<div class="card cl ${CC[c]}"><h3>${head(c)}<span class="sub">${x.n} cita${x.n==1?'':'s'}</span></h3><div class="empty">Abre la agenda actualizada en la computadora para ver los clientes.</div></div>`;
+ const pods=[],pc={};x.cit.forEach(z=>{const k=z.po||'';if(!(k in pc)){pc[k]=z.c||'#d3d6db';pods.push(k)}});pods.sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
+ const hrs=[...new Set(x.cit.map(z=>z.h))].sort();let ph='';
+ return `<div class="card cl ${CC[c]}"><h3>${head(c)}<span class="sub">${x.n} cita${x.n==1?'':'s'}</span></h3><div class="ag"><table><thead><tr><th>Hora</th>${pods.map(p=>`<th><i class="dot" style="background:${esc(pc[p])}"></i> ${p?esc(p):'Sin podólogo'}</th>`).join('')}</tr></thead><tbody>
+ ${hrs.map(h=>{const hh=h.slice(0,2),cls=ph&&hh!==ph?' class="hr"':'';ph=hh;return `<tr${cls}><td class="h">${esc(h)}</td>${pods.map(p=>{const l=x.cit.filter(z=>z.h===h&&(z.po||'')===p);return `<td${l.length?` style="background:${esc(pc[p])}2e"`:''}>${l.map(z=>esc(z.cl)||'<span class="sub">(sin nombre)</span>').join('<br>')}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div></div>`}
+function totalesDia(c,d){const x=dat(c,d);if(!x||!x.n)return '';
+ return `<div class="card cl ${CC[c]}"><h3>${head(c)}<span class="sub">Totales de dinero</span></h3>
+ ${x.podo.map(p=>`<div class="kv"><span><i class="dot" style="background:${esc(p.c)}"></i> ${esc(p.n)} <span class="sub">(${p.citas})</span></span><b>${money(p.s+p.p)}</b></div>`).join('')}
+ <div class="kv" style="margin-top:6px"><span>Servicios</span><b>${money(x.s)}</b></div><div class="kv"><span>Productos</span><b>${money(x.p)}</b></div><div class="kv"><span><b>Total del día</b></span><b class="big">${money(x.t)}</b></div>
+ <div class="kv" style="margin-top:6px"><span>💵 Efectivo</span><b>${money(x.E)}</b></div><div class="kv"><span>💳 Tarjeta</span><b>${money(x.T)}</b></div><div class="kv"><span>📱 Transferencia</span><b>${money(x.TR)}</b></div>${x.V?`<div class="kv"><span>👛 Varios (ya incluido arriba)</span><b>${money(x.V)}</b></div>`:''}${x.N?`<div class="kv"><span>Sin forma de pago</span><b>${money(x.N)}</b></div>`:''}</div>`}
 function vDia(){const s=sumD(SEL);return `<div class="nav"><button data-n="-1">‹</button><b>${fechaLarga(SEL)}</b><button data-n="1">›</button></div>
  ${SEL!==hoy()?'<div style="text-align:center;margin:-4px 0 10px"><button id="bHoy">Ir a hoy</button></div>':''}
  ${CL==='AMBAS'?`<div class="hero"><div><small>Citas</small><b>${s.n}</b></div><div style="grid-column:span 2"><small>Total de las dos sucursales</small><b>${money(s.t)}</b></div></div>`:''}
- <div class="cols ${CL==='AMBAS'?'two':''}">${clinics().map(c=>bloqueDia(c,SEL)).join('')}</div>${updLine()}`}
+ ${clinics().map(c=>agendaDia(c,SEL)).join('')}
+ ${clinics().some(c=>dat(c,SEL)?.n)?`<h2 class="sec">Totales de dinero</h2><div class="cols ${CL==='AMBAS'?'two':''}">${clinics().map(c=>totalesDia(c,SEL)).join('')}</div>`:''}${updLine()}`}
 /* --- Semana --- */
 function vSem(){const w=weekStart(SEL),days=[...Array(7)].map((_,i)=>add(w,i));const tot={n:0,t:0},mx=Math.max(1,...days.map(d=>sumD(d).t));days.forEach(d=>{const s=sumD(d);tot.n+=s.n;tot.t+=s.t});
  const pc={};for(const c of clinics())for(const d of days){const x=dat(c,d);if(x)for(const p of x.podo){const k=(CL==='AMBAS'?CN[c]+' · ':'')+p.n;const o=pc[k]||(pc[k]={c:p.c,n:0,t:0});o.n+=p.citas;o.t+=p.s+p.p}}
